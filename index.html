@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Opening OneHub...</title>
+  <script>
+    // Read the deep link params from the URL
+    // e.g. https://yourname.github.io/onehub-links/?visitId=V001&status=scheduled&...
+    const params = window.location.search;
+    const deepLink = "onehub://visit" + params;
+
+    // Try to open the app
+    window.location.href = deepLink;
+
+    // Fallback after 2s if app not installed
+    setTimeout(() => {
+      document.getElementById('fallback').style.display = 'block';
+    }, 2000);
+  </script>
+</head>
+<body style="font-family:sans-serif; padding:32px; text-align:center">
+  <h2>Opening OneHub...</h2>
+  <p>You will be redirected to the app automatically.</p>
+
+  <div id="fallback" style="display:none">
+    <p>App not installed?</p>
+    <a href="https://play.google.com/store/apps/details?id=com.example.deeplinking_poc">
+      Download OneHub
+    </a>
+  </div>
+</body>
+</html>
